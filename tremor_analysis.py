@@ -12,7 +12,7 @@ signal = np.sin(2 * np.pi * 5 * t)
 noise = 0.5 * np.random.randn(len(t))
 noisy_signal = signal + noise
 
-# -------- TIME DOMAIN --------
+# TIME DOMAIN
 plt.figure()
 plt.plot(t, noisy_signal)
 plt.title("Time Domain Signal")
@@ -20,14 +20,14 @@ plt.xlabel("Time (s)")
 plt.ylabel("Amplitude")
 plt.show()
 
-# -------- FREQUENCY DOMAIN --------
+# FREQUENCY DOMAIN
 fft_values = np.fft.fft(noisy_signal)
 frequencies = np.fft.fftfreq(len(t), t[1] - t[0])
 
 positive_freqs = frequencies[:len(frequencies)//2]
 positive_fft = np.abs(fft_values[:len(fft_values)//2])
 
-# 🔥 Find peak FIRST
+# Find peak FIRST
 peak_index = np.argmax(positive_fft)
 peak_frequency = positive_freqs[peak_index]
 
