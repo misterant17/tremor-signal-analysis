@@ -7,7 +7,7 @@ data = pd.read_csv("a10.csv")
 signal = data['value'].values
 t = np.arange(len(signal))
 
-# -------- TIME DOMAIN --------
+# TIME DOMAIN
 plt.figure()
 plt.plot(t, signal)
 plt.title("Time Domain Signal")
@@ -19,14 +19,14 @@ plt.show()
 
 signal = signal - np.mean(signal)
 
-# -------- FREQUENCY DOMAIN --------
+# FREQUENCY DOMAIN
 fft_values = np.fft.fft(signal)
 frequencies = np.fft.fftfreq(len(t), t[1] - t[0])
 
 positive_freqs = frequencies[:len(frequencies)//2]
 positive_fft = np.abs(fft_values[:len(fft_values)//2])
 
-# 🔥 Find peak FIRST
+# Find peak FIRST
 peak_index = np.argmax(positive_fft)
 peak_frequency = positive_freqs[peak_index]
 
